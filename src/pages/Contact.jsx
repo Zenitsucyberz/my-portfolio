@@ -36,7 +36,11 @@ export default function Contact() {
   };
 
   return (
-    <section className="min-h-screen py-20 px-4 bg-black text-white flex justify-center items-center">
+    // ✅ IMPORTANT: id added for anchor navigation
+    <section
+      id="contact"
+      className="min-h-screen py-20 px-4 bg-black text-white flex justify-center items-center"
+    >
       <div className="w-full max-w-lg">
         <h2 className="text-4xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-blue-500">
           Contact Me
