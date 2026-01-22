@@ -1,18 +1,17 @@
-import { Link } from "react-router-dom";
-
 export default function Navbar() {
   return (
-    <nav className="bg-black/90 backdrop-blur-md fixed w-full z-50 top-0 shadow-md">
-      <div className="container mx-auto flex justify-between items-center p-4">
-        <div className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-blue-500">
+    <nav className="fixed top-0 w-full z-50 bg-black/70 backdrop-blur border-b border-white/10">
+      <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+        <h1 className="text-xl font-bold bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">
           Ebin Benny
-        </div>
-        <div className="space-x-6 text-white">
-          <Link to="/" className="hover:text-green-400 transition">Home</Link>
-          <Link to="/about" className="hover:text-green-400 transition">About</Link>
-          <Link to="/resume" className="hover:text-green-400 transition">Resume</Link>
-          <Link to="/portfolio" className="hover:text-green-400 transition">Portfolio</Link>
-          <Link to="/contact" className="hover:text-green-400 transition">Contact</Link>
+        </h1>
+
+        <div className="space-x-6 text-sm">
+          <a href="#home" className="hover:text-green-400">Home</a>
+          <a href="#about" className="hover:text-green-400">About</a>
+          <a href="#resume" className="hover:text-green-400">Resume</a>
+          <a href="#portfolio" className="hover:text-green-400">Work</a>
+          <a href="#contact" className="hover:text-green-400">Contact</a>
         </div>
       </div>
     </nav>

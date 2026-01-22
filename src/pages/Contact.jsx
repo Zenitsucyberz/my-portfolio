@@ -1,7 +1,12 @@
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 
 export default function Contact() {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
   const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
@@ -10,8 +15,24 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setFormData({ name: "", email: "", message: "" });
+
+    emailjs
+      .send(
+        "service_8ucdrxk",
+        "template_stc1x4j",
+        formData,
+        "zKIcnao_nR-BFQXwW"
+      )
+      .then(
+        () => {
+          setSubmitted(true);
+          setFormData({ name: "", email: "", message: "" });
+        },
+        (error) => {
+          alert("Failed to send message 😢");
+          console.error(error);
+        }
+      );
   };
 
   return (
@@ -40,6 +61,7 @@ export default function Contact() {
             required
             className="w-full p-3 rounded-lg bg-black border border-gray-700"
           />
+
           <input
             type="email"
             name="email"
@@ -49,6 +71,7 @@ export default function Contact() {
             required
             className="w-full p-3 rounded-lg bg-black border border-gray-700"
           />
+
           <textarea
             name="message"
             placeholder="Your Message"
@@ -58,6 +81,7 @@ export default function Contact() {
             required
             className="w-full p-3 rounded-lg bg-black border border-gray-700"
           ></textarea>
+
           <button
             type="submit"
             className="w-full py-3 bg-green-400 hover:bg-green-500 rounded-lg font-semibold transition"
