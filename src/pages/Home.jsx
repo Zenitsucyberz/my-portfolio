@@ -25,7 +25,7 @@ export default function Home() {
           <a href="#about" className="hover:border-b-2 border-green-500">About</a>
           <a href="/Resume.pdf" download className="hover:border-b-2 border-green-500">Resume</a>
           <a href="#portfolio" className="hover:border-b-2 border-green-500">Portfolio</a>
-          <a href="#contact" className="hover:border-b-2 border-green-500">Contact</a>
+          <a href="#contact" className="hover:border-b-2 border-green-500 cta">Contact</a>
         </nav>
 
         <div className="flex space-x-4 mt-8 justify-center">

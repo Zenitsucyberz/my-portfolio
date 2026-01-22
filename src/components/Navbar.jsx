@@ -11,7 +11,7 @@ export default function Navbar() {
           <a href="#about" className="hover:text-green-400">About</a>
           <a href="#resume" className="hover:text-green-400">Resume</a>
           <a href="#portfolio" className="hover:text-green-400">Work</a>
-          <a href="#contact" className="hover:text-green-400">Contact</a>
+          <a href="#contact" className="hover:text-green-400 cta">Contact</a>
         </div>
       </div>
     </nav>
