@@ -11,7 +11,7 @@ import ProfilePic from "./ebin.png";
 
 export default function About() {
   // 🔹 renamed to avoid ESLint unused-vars error in CI
-  const [_inView, _setInView] = useState(false);
+  // const [_inView, _setInView] = useState(false);
 
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
@@ -117,10 +117,10 @@ export default function About() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-6">
               <p><span className="text-green-400">{">"} Birthday:</span> 4 July 2002</p>
-              <p><span className="text-green-400">{">"} Age:</span> 21</p>
+              <p><span className="text-green-400">{">"} Age:</span> 24</p>
             
-              <p><span className="text-green-400">{">"} Degree:</span> Bachelors</p>
-              <p><span className="text-green-400">{">"} Phone:</span> +91-7561839109</p>
+              <p><span className="text-green-400">{">"} Degree:</span> Masters in IT</p>
+              <p><span className="text-green-400">{">"} Phone:</span> 090-3666-8177</p>
               <p><span className="text-green-400">{">"} Email:</span> ebinbenny055@gmail.com</p>
               <p><span className="text-green-400">{">"} City:</span> Thrissur, Kerala, India</p>
               <p><span className="text-green-400">{">"} Freelance:</span> Available</p>
