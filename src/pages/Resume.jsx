@@ -11,7 +11,13 @@ export default function Resume() {
     "MySQL",
     "React",
     "Tailwind CSS",
-    "Git",
+    "REST APIs",
+    "Node.js",
+    
+    "Kotlin",
+    "Swift",
+    "Git & GitHub",
+    
   ];
 
   return (
@@ -47,7 +53,8 @@ export default function Resume() {
         </motion.p>
 
         {/* Glass Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+
           {/* Education */}
           <motion.div
             whileHover={{ scale: 1.03 }}
@@ -58,6 +65,7 @@ export default function Resume() {
             </h3>
             <ul className="text-gray-300 space-y-2">
               <li>• Bachelor’s Degree in Computer Science</li>
+              <li>• Master’s Degree in Information Technology</li>
               <li>• Strong foundation in programming & problem-solving</li>
             </ul>
           </motion.div>
@@ -72,12 +80,13 @@ export default function Resume() {
             </h3>
             <ul className="text-gray-300 space-y-2">
               <li>• Full-stack web development using Laravel & React</li>
+              <li>• Backend and mobile development using Kotlin & Swift</li>
               <li>• Built dashboards, APIs, and dynamic websites</li>
             </ul>
           </motion.div>
 
           {/* Projects */}
-          <motion.div
+          {/* <motion.div
             whileHover={{ scale: 1.03 }}
             className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-xl p-6 shadow-lg"
           >
@@ -86,10 +95,11 @@ export default function Resume() {
             </h3>
             <ul className="text-gray-300 space-y-2">
               <li>• Travel Management System</li>
-              <li>• Photobook Application</li>
+              <li>• ERP Software</li>
+              <li>• E-commerce System</li>
               <li>• E-Learning Website</li>
             </ul>
-          </motion.div>
+          </motion.div> */}
 
           {/* Skills */}
           <motion.div

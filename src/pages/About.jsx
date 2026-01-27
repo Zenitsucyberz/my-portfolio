@@ -14,19 +14,19 @@ export default function About() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   /* ================= SCROLL REVEAL ================= */
-  useEffect(() => {
-    const handleScroll = () => {
-      const section = document.getElementById("skills-section");
-      if (section) {
-        const rect = section.getBoundingClientRect();
-        if (rect.top < window.innerHeight - 100) {
-          setInView(true);
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  // useEffect(() => {
+  //   const handleScroll = () => {
+  //     const section = document.getElementById("skills-section");
+  //     if (section) {
+  //       const rect = section.getBoundingClientRect();
+  //       if (rect.top < window.innerHeight - 100) {
+  //         setInView(true);
+  //       }
+  //     }
+  //   };
+  //   window.addEventListener("scroll", handleScroll);
+  //   return () => window.removeEventListener("scroll", handleScroll);
+  // }, []);
 
   /* ================= MOUSE GLOW ================= */
   useEffect(() => {
@@ -37,14 +37,22 @@ export default function About() {
     return () => window.removeEventListener("mousemove", move);
   }, []);
 
-  const skills = [
-    { name: "HTML", level: 100 },
-    { name: "CSS", level: 90 },
-    { name: "JavaScript", level: 75 },
-    { name: "PHP", level: 90 },
-    { name: "Laravel", level: 90 },
-    { name: "MySQL", level: 50 },
-  ];
+//   const skills = [
+//   { name: "HTML", level: 95 },
+//   { name: "CSS", level: 90 },
+//   { name: "JavaScript", level: 85 },
+//   { name: "React", level: 80 },
+//   { name: "Tailwind CSS", level: 85 },
+//   { name: "PHP", level: 90 },
+//   { name: "Laravel", level: 90 },
+//   { name: "MySQL", level: 80 },
+//   { name: "Java", level: 85 },
+//   { name: "Spring Boot", level: 80 },
+//   { name: "Git", level: 80 },
+//   { name: "Kotlin", level: 85 },
+//   { name: "Swift", level: 85 },
+// ];
+
 
   const interests = [
     { name: "Driving", icon: <FaCar className="text-yellow-400 text-3xl" /> },
@@ -125,7 +133,18 @@ export default function About() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-6">
               <p><span className="text-green-400">{">"} Birthday:</span> 4 July 2002</p>
               <p><span className="text-green-400">{">"} Age:</span> 21</p>
-              <p><span className="text-green-400">{">"} Website:</span> www.example.com</p>
+              <p>
+                <span className="text-green-400">{">"} Website:</span>{" "}
+                <a
+                  href="https://ebinbeny.netlify.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-green-300 hover:text-green-400 underline"
+                >
+                  ebinbeny.netlify.app
+                </a>
+              </p>
+
               <p><span className="text-green-400">{">"} Degree:</span> Bachelors</p>
               <p><span className="text-green-400">{">"} Phone:</span> +91-7561839109</p>
               <p><span className="text-green-400">{">"} Email:</span> ebinbenny055@gmail.com</p>
@@ -159,7 +178,7 @@ export default function About() {
         </motion.div>
 
         {/* Skills */}
-        <motion.div
+        {/* <motion.div
           id="skills-section"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -186,7 +205,7 @@ export default function About() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </motion.div> */}
 
         {/* Interests */}
         <h3 className="text-2xl font-semibold mb-6">Interests</h3>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {
-  FaTwitter,
-  FaFacebookF,
+  FaWhatsapp,
+  FaEnvelope,
   FaInstagram,
   FaLinkedinIn,
 } from "react-icons/fa";
@@ -73,30 +73,31 @@ export default function Home() {
           <a href="#contact" className={navClass("contact")}>Contact</a>
         </nav>
 
-        {/* Social Links (replace with your real profiles) */}
+        {/* Social Links */}
         <div className="flex space-x-4 mt-8 justify-center">
+          {/* WhatsApp */}
           <a
-            href="https://twitter.com/YOUR_USERNAME"
+            href="https://wa.me/919036668177"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Twitter"
+            aria-label="WhatsApp"
             className="p-3 bg-gray-800 rounded-full hover:bg-green-500 transition"
           >
-            <FaTwitter />
+            <FaWhatsapp />
           </a>
 
+          {/* Gmail */}
           <a
-            href="https://facebook.com/YOUR_USERNAME"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Facebook"
+            href="mailto:ebinbenny055@gmail.com"
+            aria-label="Gmail"
             className="p-3 bg-gray-800 rounded-full hover:bg-green-500 transition"
           >
-            <FaFacebookF />
+            <FaEnvelope />
           </a>
 
+          {/* Instagram */}
           <a
-            href="https://instagram.com/YOUR_USERNAME"
+            href="https://www.instagram.com/__ebi_____?igsh=MWtsdDNqcDR3eWE5eg=="
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
@@ -105,6 +106,7 @@ export default function Home() {
             <FaInstagram />
           </a>
 
+          {/* LinkedIn */}
           <a
             href="https://linkedin.com/in/YOUR_USERNAME"
             target="_blank"
