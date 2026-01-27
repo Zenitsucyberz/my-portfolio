@@ -107,18 +107,15 @@ export default function About() {
             </h3>
 
             <p className="italic">
-              Welcome to my portfolio! I'm Ebin Benny, a passionate software
-              developer based in Thrissur, Kerala, India. With a Bachelor's
-              degree in Computer Science, I have a strong foundation in
-              programming and problem-solving. I specialize in web
-              development, leveraging technologies like HTML, CSS, JavaScript,
-              PHP, and Laravel to build robust and scalable applications.
+              Welcome to my portfolio! I'm <strong>Ebin Benny</strong>, a <strong>Software Developer</strong> from
+              Kerala, India, specializing in <strong>React, Laravel, Java, and Spring Boot</strong>.
+              I build scalable web applications and modern user interfaces.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-6">
               <p><span className="text-green-400">{">"} Birthday:</span> 4 July 2002</p>
               <p><span className="text-green-400">{">"} Age:</span> 24</p>
-            
+
               <p><span className="text-green-400">{">"} Degree:</span> Masters in IT</p>
               <p><span className="text-green-400">{">"} Phone:</span> 090-3666-8177</p>
               <p><span className="text-green-400">{">"} Email:</span> ebinbenny055@gmail.com</p>
