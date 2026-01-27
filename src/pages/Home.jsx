@@ -108,7 +108,7 @@ export default function Home() {
 
           {/* LinkedIn */}
           <a
-            href="https://linkedin.com/in/YOUR_USERNAME"
+            href="https://www.instagram.com/__ebi_____?igsh=MWtsdDNqcDR3eWE5eg=="
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
