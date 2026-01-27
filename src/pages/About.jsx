@@ -10,7 +10,9 @@ import Card from "../components/Card";
 import ProfilePic from "./ebin.png";
 
 export default function About() {
-  const [inView, setInView] = useState(false);
+  // 🔹 renamed to avoid ESLint unused-vars error in CI
+  const [_inView, _setInView] = useState(false);
+
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   /* ================= SCROLL REVEAL ================= */
@@ -20,7 +22,7 @@ export default function About() {
   //     if (section) {
   //       const rect = section.getBoundingClientRect();
   //       if (rect.top < window.innerHeight - 100) {
-  //         setInView(true);
+  //         _setInView(true);
   //       }
   //     }
   //   };
@@ -36,23 +38,6 @@ export default function About() {
     window.addEventListener("mousemove", move);
     return () => window.removeEventListener("mousemove", move);
   }, []);
-
-//   const skills = [
-//   { name: "HTML", level: 95 },
-//   { name: "CSS", level: 90 },
-//   { name: "JavaScript", level: 85 },
-//   { name: "React", level: 80 },
-//   { name: "Tailwind CSS", level: 85 },
-//   { name: "PHP", level: 90 },
-//   { name: "Laravel", level: 90 },
-//   { name: "MySQL", level: 80 },
-//   { name: "Java", level: 85 },
-//   { name: "Spring Boot", level: 80 },
-//   { name: "Git", level: 80 },
-//   { name: "Kotlin", level: 85 },
-//   { name: "Swift", level: 85 },
-// ];
-
 
   const interests = [
     { name: "Driving", icon: <FaCar className="text-yellow-400 text-3xl" /> },
@@ -144,7 +129,6 @@ export default function About() {
                   ebinbeny.netlify.app
                 </a>
               </p>
-
               <p><span className="text-green-400">{">"} Degree:</span> Bachelors</p>
               <p><span className="text-green-400">{">"} Phone:</span> +91-7561839109</p>
               <p><span className="text-green-400">{">"} Email:</span> ebinbenny055@gmail.com</p>
@@ -156,10 +140,7 @@ export default function About() {
               In my journey as a developer, I've had the opportunity to work on
               various projects, from creating dynamic websites to developing
               custom software solutions. I'm dedicated to staying updated with
-              the latest trends and technologies in the field, ensuring that I
-              deliver cutting-edge solutions to my clients. If you have a
-              project in mind or want to collaborate, feel free to reach out.
-              Let's work together to bring your ideas to life!
+              the latest trends and technologies in the field.
             </p>
           </div>
         </motion.div>
@@ -176,36 +157,6 @@ export default function About() {
           <Card title="Hours of Support" value="500+" />
           <Card title="Experience" value="1 Years" />
         </motion.div>
-
-        {/* Skills */}
-        {/* <motion.div
-          id="skills-section"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8"
-        >
-          <h3 className="text-2xl font-semibold mb-6">Skills</h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {skills.map((skill, index) => (
-              <div key={index}>
-                <div className="flex justify-between mb-1">
-                  <span>{skill.name}</span>
-                  <span>{skill.level}%</span>
-                </div>
-                <div className="w-full bg-white/10 rounded-full h-3">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: inView ? `${skill.level}%` : 0 }}
-                    transition={{ duration: 1.5 }}
-                    className="bg-gradient-to-r from-green-400 to-blue-500 h-3 rounded-full"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.div> */}
 
         {/* Interests */}
         <h3 className="text-2xl font-semibold mb-6">Interests</h3>
