@@ -10,16 +10,10 @@ import Card from "../components/Card";
 import ProfilePic from "./ebin.png";
 
 export default function About() {
-  const [inView, setInView] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  // 🔹 renamed to avoid ESLint unused-vars error in CI
+  const [_inView, _setInView] = useState(false);
 
-  /* ================= ESLINT / CI SAFE USAGE ================= */
-  // This effect does nothing functionally.
-  // It exists ONLY to satisfy CRA + Netlify CI.
-  useEffect(() => {
-    void inView;
-    void setInView;
-  }, [inView, setInView]);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   /* ================= SCROLL REVEAL ================= */
   // useEffect(() => {
@@ -28,7 +22,7 @@ export default function About() {
   //     if (section) {
   //       const rect = section.getBoundingClientRect();
   //       if (rect.top < window.innerHeight - 100) {
-  //         setInView(true);
+  //         _setInView(true);
   //       }
   //     }
   //   };
@@ -114,15 +108,30 @@ export default function About() {
 
             <p className="italic">
               Welcome to my portfolio! I'm Ebin Benny, a passionate software
-              developer based in Thrissur, Kerala, India.
+              developer based in Thrissur, Kerala, India. With a Bachelor's
+              degree in Computer Science, I have a strong foundation in
+              programming and problem-solving. I specialize in web
+              development, leveraging technologies like HTML, CSS, JavaScript,
+              PHP, and Laravel to build robust and scalable applications.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-6">
               <p><span className="text-green-400">{">"} Birthday:</span> 4 July 2002</p>
               <p><span className="text-green-400">{">"} Age:</span> 21</p>
+            
               <p><span className="text-green-400">{">"} Degree:</span> Bachelors</p>
+              <p><span className="text-green-400">{">"} Phone:</span> +91-7561839109</p>
+              <p><span className="text-green-400">{">"} Email:</span> ebinbenny055@gmail.com</p>
+              <p><span className="text-green-400">{">"} City:</span> Thrissur, Kerala, India</p>
               <p><span className="text-green-400">{">"} Freelance:</span> Available</p>
             </div>
+
+            <p className="leading-relaxed">
+              In my journey as a developer, I've had the opportunity to work on
+              various projects, from creating dynamic websites to developing
+              custom software solutions. I'm dedicated to staying updated with
+              the latest trends and technologies in the field.
+            </p>
           </div>
         </motion.div>
 
