@@ -60,22 +60,49 @@ export default function Portfolio() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <section className="min-h-screen py-24 px-4 bg-black text-white">
-      <h2 className="text-4xl font-bold text-center mb-12">My Work</h2>
+    <section className="py-24 px-5 md:px-10">
+      <div className="text-center mb-14">
+        <p className="text-violet-400 text-sm font-medium tracking-widest uppercase mb-2">
+          My Work
+        </p>
+        <h2 className="text-3xl md:text-4xl font-bold grad-text">Projects</h2>
+        <p className="text-gray-400 max-w-2xl mx-auto mt-4 text-sm md:text-base">
+          A selection of projects that reflect my skills, creativity, and
+          passion for building meaningful digital experiences.
+        </p>
+      </div>
 
-      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+      <div className="max-w-6xl mx-auto grid sm:grid-cols-2 gap-6">
         {projects.map((p, i) => (
-          <div
+          <motion.div
             key={i}
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: (i % 2) * 0.08 }}
             onClick={() => setSelectedProject(p)}
-            className="cursor-pointer bg-white/5 border border-white/10 rounded-2xl p-6 hover:scale-105 transition"
+            className="group cursor-pointer glass rounded-2xl p-6 hover:scale-[1.03] hover:border-violet-400/40 transition-all"
           >
-            <h3 className="text-xl font-semibold mb-2">{p.title}</h3>
-            <p className="text-gray-400">{p.tech}</p>
-            <span className="text-green-400 mt-4 inline-block">
-              View Project →
+            <div className="flex items-start justify-between gap-3 mb-3">
+              <h3 className="text-xl font-semibold">{p.title}</h3>
+              <span
+                className={`text-xs px-3 py-1 rounded-full whitespace-nowrap ${
+                  p.status === "Completed"
+                    ? "bg-green-500/10 text-green-400"
+                    : "bg-amber-500/10 text-amber-400"
+                }`}
+              >
+                {p.status}
+              </span>
+            </div>
+            <p className="text-gray-400 text-sm">{p.tech}</p>
+            <span className="grad-text font-medium mt-4 inline-flex items-center gap-1">
+              View Project
+              <span className="group-hover:translate-x-1 transition-transform">
+                →
+              </span>
             </span>
-          </div>
+          </motion.div>
         ))}
       </div>
 
@@ -105,7 +132,7 @@ export default function Portfolio() {
                 ✕
               </button>
 
-              <h3 className="text-2xl font-bold mb-2 text-green-400">
+              <h3 className="text-2xl font-bold mb-2 grad-text">
                 {selectedProject.title}
               </h3>
               <p className="text-sm text-gray-400 mb-4">
@@ -130,7 +157,13 @@ export default function Portfolio() {
 
               <div>
                 <h4 className="font-semibold mb-1">Status</h4>
-                <span className="inline-block px-3 py-1 text-sm rounded-full bg-green-500/10 text-green-400">
+                <span
+                  className={`inline-block px-3 py-1 text-sm rounded-full ${
+                    selectedProject.status === "Completed"
+                      ? "bg-green-500/10 text-green-400"
+                      : "bg-amber-500/10 text-amber-400"
+                  }`}
+                >
                   {selectedProject.status}
                 </span>
               </div>

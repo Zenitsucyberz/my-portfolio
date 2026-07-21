@@ -1,122 +1,135 @@
-import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import {
   FaWhatsapp,
   FaEnvelope,
   FaInstagram,
   FaLinkedinIn,
+  FaGithub,
+  FaDownload,
 } from "react-icons/fa";
+import { HiArrowRight } from "react-icons/hi";
+import ProfilePic from "./ebin.png";
+
+const stats = [
+  { value: "10+", label: "Projects Finished" },
+  { value: "1+", label: "Years of Experience" },
+  { value: "15+", label: "Happy Clients" },
+];
+
+const socials = [
+  { icon: <FaWhatsapp />, href: "https://wa.me/819036668177", label: "WhatsApp" },
+  { icon: <FaEnvelope />, href: "mailto:ebinbenny055@gmail.com", label: "Gmail" },
+  {
+    icon: <FaInstagram />,
+    href: "https://www.instagram.com/__ebi_____?igsh=MWtsdDNqcDR3eWE5eg==",
+    label: "Instagram",
+  },
+  {
+    icon: <FaLinkedinIn />,
+    href: "https://www.linkedin.com/in/ebin-benny-18a37b3a5/",
+    label: "LinkedIn",
+  },
+  {
+    icon: <FaGithub />,
+    href: "https://github.com/Zenitsucyberz",
+    label: "GitHub",
+  },
+];
 
 export default function Home() {
-  const [activeSection, setActiveSection] = useState("home");
-
-  // 🔹 Detect active section on scroll
-  useEffect(() => {
-    const sections = ["home", "about", "portfolio", "contact"];
-
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + 200;
-
-      sections.forEach((id) => {
-        const section = document.getElementById(id);
-        if (
-          section &&
-          scrollPos >= section.offsetTop &&
-          scrollPos < section.offsetTop + section.offsetHeight
-        ) {
-          setActiveSection(id);
-        }
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navClass = (id) =>
-    `hover:border-b-2 border-green-500 ${
-      activeSection === id ? "border-b-2" : ""
-    }`;
-
   return (
-    <div
-      id="home"
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 scroll-smooth"
-    >
-      {/* soft glow */}
-      <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 via-blue-500/10 to-purple-500/10 blur-3xl" />
+    <div className="relative min-h-screen flex items-center px-5 md:px-10 py-24 md:py-20">
+      <div className="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 md:gap-8 items-center">
+        {/* ================= LEFT: INTRO ================= */}
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7 }}
+          className="order-2 md:order-1 text-center md:text-left"
+        >
+          <span className="inline-block text-sm px-4 py-1.5 rounded-full glass text-violet-300 mb-5">
+            👋 Hi, I'm Ebin Benny
+          </span>
 
-      <div className="relative z-10 text-center">
-        <h1 className="text-6xl md:text-7xl font-bold mb-4">
-          Ebin Benny
-        </h1>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-5">
+            A passionate{" "}
+            <span className="grad-text">Software Developer</span> from Kerala,
+            India
+          </h1>
 
-        <p className="text-xl md:text-2xl">
-          I'm a passionate{" "}
-          <span className="underline decoration-green-500">
-            Software Developer
-          </span>{" "}
-          from Kerala, India
-        </p>
+          <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto md:mx-0 mb-8">
+            I build scalable web applications and modern user interfaces,
+            specializing in{" "}
+            <span className="text-gray-200">React, Laravel, Java & Spring Boot</span>.
+            I blend clean design with solid engineering to deliver impactful
+            digital products.
+          </p>
 
-        {/* Navigation */}
-        <nav className="flex space-x-6 mt-8 text-lg font-medium justify-center">
-          <a href="#home" className={navClass("home")}>Home</a>
-          <a href="#about" className={navClass("about")}>About</a>
-          <a
-            href="/Resume.pdf"
-            download
-            className="hover:border-b-2 border-green-500"
-          >
-            Resume
-          </a>
-          <a href="#portfolio" className={navClass("portfolio")}>Portfolio</a>
-          <a href="#contact" className={navClass("contact")}>Contact</a>
-        </nav>
+          {/* Stats */}
+          <div className="flex flex-wrap justify-center md:justify-start gap-6 sm:gap-10 mb-9">
+            {stats.map((s) => (
+              <div key={s.label} className="text-center md:text-left">
+                <div className="text-2xl sm:text-3xl font-bold grad-text">
+                  {s.value}
+                </div>
+                <div className="text-xs sm:text-sm text-gray-400 mt-1">
+                  {s.label}
+                </div>
+              </div>
+            ))}
+          </div>
 
-        {/* Social Links */}
-        <div className="flex space-x-4 mt-8 justify-center">
-          {/* WhatsApp */}
-          <a
-            href="https://wa.me/919036668177"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp"
-            className="p-3 bg-gray-800 rounded-full hover:bg-green-500 transition"
-          >
-            <FaWhatsapp />
-          </a>
+          {/* Buttons */}
+          <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-8">
+            <a
+              href="/Resume.pdf"
+              download
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-500 to-blue-500 font-semibold text-white shadow-lg shadow-violet-500/25 hover:scale-105 transition-transform"
+            >
+              <FaDownload /> Download CV
+            </a>
+            <a
+              href="#portfolio"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl glass font-semibold text-gray-100 hover:border-violet-400/40 transition"
+            >
+              Explore My Projects <HiArrowRight />
+            </a>
+          </div>
 
-          {/* Gmail */}
-          <a
-            href="mailto:ebinbenny055@gmail.com"
-            aria-label="Gmail"
-            className="p-3 bg-gray-800 rounded-full hover:bg-green-500 transition"
-          >
-            <FaEnvelope />
-          </a>
+          {/* Socials */}
+          <div className="flex justify-center md:justify-start gap-3">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="w-11 h-11 flex items-center justify-center rounded-full glass text-gray-300 hover:text-white hover:bg-gradient-to-r hover:from-violet-500 hover:to-blue-500 transition"
+              >
+                {s.icon}
+              </a>
+            ))}
+          </div>
+        </motion.div>
 
-          {/* Instagram */}
-          <a
-            href="https://www.instagram.com/__ebi_____?igsh=MWtsdDNqcDR3eWE5eg=="
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            className="p-3 bg-gray-800 rounded-full hover:bg-green-500 transition"
-          >
-            <FaInstagram />
-          </a>
-
-          {/* LinkedIn */}
-          <a
-            href="https://www.instagram.com/__ebi_____?igsh=MWtsdDNqcDR3eWE5eg=="
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="p-3 bg-gray-800 rounded-full hover:bg-green-500 transition"
-          >
-            <FaLinkedinIn />
-          </a>
-        </div>
+        {/* ================= RIGHT: PHOTO ================= */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="order-1 md:order-2 flex justify-center"
+        >
+          <div className="relative">
+            {/* glow */}
+            <div className="absolute -inset-4 bg-gradient-to-tr from-violet-500/40 to-blue-500/40 blur-3xl rounded-full" />
+            <img
+              src={ProfilePic}
+              alt="Ebin Benny"
+              className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[26rem] lg:h-[26rem] object-cover rounded-3xl border border-white/10 shadow-2xl"
+            />
+          </div>
+        </motion.div>
       </div>
     </div>
   );

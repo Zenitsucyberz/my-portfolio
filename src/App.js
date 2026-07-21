@@ -12,12 +12,12 @@ export default function App() {
     <>
       <Navbar />
 
-      <main className="pt-20">
-        <section id="home"><Home /></section>
-        <section id="about"><About /></section>
-        <section id="resume"><Resume /></section>
-        <section id="portfolio"><Portfolio /></section>
-        <section id="contact"><Contact /></section>
+      <main>
+        <section id="home" className="scroll-mt-20"><Home /></section>
+        <section id="about" className="scroll-mt-20"><About /></section>
+        <section id="resume" className="scroll-mt-20"><Resume /></section>
+        <section id="portfolio" className="scroll-mt-20"><Portfolio /></section>
+        <section id="contact" className="scroll-mt-20"><Contact /></section>
       </main>
 
       <Footer />
