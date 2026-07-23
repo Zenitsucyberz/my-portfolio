@@ -48,14 +48,16 @@ export default function Home() {
           className="order-2 md:order-1 text-center md:text-left"
         >
           <span className="inline-block text-sm px-4 py-1.5 rounded-full glass text-violet-300 mb-5">
-            👋 Hi, I'm Ebin Benny
+            👋 Hi, I'm
           </span>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-5">
-            A passionate{" "}
-            <span className="grad-text">Software Developer</span> from Kerala,
-            India
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-3">
+            <span className="grad-text">Ebin Benny</span>
           </h1>
+
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-gray-200 leading-tight mb-5">
+            A passionate Software Developer from Kerala, India
+          </h2>
 
           <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto md:mx-0 mb-8">
             I build scalable web applications and modern user interfaces,
